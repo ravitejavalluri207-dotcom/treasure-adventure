@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_data.gd" id="1_level_script"]
+[ext_resource type="Script" path="res://scripts/managers/stage_data.gd" id="2_stage_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_level_shadow.svg" id="3_icon"]
+
+[sub_resource type="Resource" id="StageData_1"]
+script = ExtResource("2_stage_script")
+stage_id = "level_5_stage_1"
+stage_number = 1
+stage_name = "Dark Forest"
+description = "Brave umbral woods, discover 3 Shadow Eye Seals, and evade dark floor traps."
+artwork_id = "level_5_stage_1"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_5_stage_1_dark_forest.tscn"
+
+[sub_resource type="Resource" id="StageData_2"]
+script = ExtResource("2_stage_script")
+stage_id = "level_5_stage_2"
+stage_number = 2
+stage_name = "Shadow Dungeon"
+description = "Collect 4 Void Crystals across prison ledges and align the Soul Light Reflection."
+artwork_id = "level_5_stage_2"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_5_stage_2_shadow_dungeon.tscn"
+
+[sub_resource type="Resource" id="StageData_3"]
+script = ExtResource("2_stage_script")
+stage_id = "level_5_stage_3"
+stage_number = 3
+stage_name = "Ancient Dragon Temple"
+description = "Open dragon gates, solve the Ember Sequence, dodge blades, and defeat the Obsidian Dragon Sentinel."
+artwork_id = "level_5_stage_3"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_5_stage_3_ancient_dragon_temple.tscn"
+
+[sub_resource type="Resource" id="StageData_4"]
+script = ExtResource("2_stage_script")
+stage_id = "level_5_stage_4"
+stage_number = 4
+stage_name = "Ultimate Treasure Room"
+description = "Break both Dragon Vault Seals, defeat the Dragon Vault Sovereign, and claim the Dragon Relic."
+artwork_id = "level_5_stage_4"
+is_treasure_stage = true
+scene_path = "res://scenes/levels/level_5_stage_4_ultimate_treasure_room.tscn"
+
+[resource]
+script = ExtResource("1_level_script")
+level_id = "level_5"
+level_number = 5
+level_name = "The Shadow Realm"
+subtitle = "LEVEL 5"
+description = "Obsidian dungeons and ancient dragon sanctums guarding the fabled Dragon Relic."
+treasure_name = "Dragon Relic"
+accent_color = Color(0.84, 0.56, 0.96, 1)
+card_tint = Color(0.115, 0.07, 0.185, 1)
+icon = ExtResource("3_icon")
+stages = Array[ExtResource("2_stage_script")]([SubResource("StageData_1"), SubResource("StageData_2"), SubResource("StageData_3"), SubResource("StageData_4")])

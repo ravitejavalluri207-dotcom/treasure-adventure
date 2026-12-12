@@ -1,0 +1,374 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="2_script"]
+
+[node name="SettingsPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(510, 0)
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_font_sizes/font_size = 24
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="SubHeaderLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.81, 0.72, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "Audio, Display, Camera & Controls"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="SettingsScroll" type="ScrollContainer" parent="VBox"]
+custom_minimum_size = Vector2(450, 345)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="SettingsRows" type="VBoxContainer" parent="VBox/SettingsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="AudioSectionLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "AUDIO"
+
+[node name="VolumeRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VolumeLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/VolumeRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Master Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="VBox/SettingsScroll/SettingsRows/VolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 80.0
+
+[node name="VolumeValueLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/VolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "80%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MusicLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/MusicRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="VBox/SettingsScroll/SettingsRows/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 70.0
+
+[node name="MusicValueLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "70%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SfxLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/SfxRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="VBox/SettingsScroll/SettingsRows/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 85.0
+
+[node name="SfxValueLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "85%"
+horizontal_alignment = 2
+
+[node name="DividerDisplay" type="HSeparator" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+
+[node name="DisplaySectionLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "DISPLAY & PERFORMANCE"
+
+[node name="WindowModeRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WindowModeLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/WindowModeRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Display Mode"
+
+[node name="WindowModeOption" type="OptionButton" parent="VBox/SettingsScroll/SettingsRows/WindowModeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSyncRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VSyncLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/VSyncRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "VSync"
+
+[node name="VSyncCheck" type="CheckButton" parent="VBox/SettingsScroll/SettingsRows/VSyncRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+button_pressed = true
+text = "Enabled"
+
+[node name="QualityRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QualityLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/QualityRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Graphics Quality"
+
+[node name="QualityOption" type="OptionButton" parent="VBox/SettingsScroll/SettingsRows/QualityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DividerCamera" type="HSeparator" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+
+[node name="CameraSectionLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "CAMERA & ACCESSIBILITY"
+
+[node name="MouseSensRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MouseSensLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/MouseSensRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Mouse Sensitivity"
+
+[node name="MouseSensSlider" type="HSlider" parent="VBox/SettingsScroll/SettingsRows/MouseSensRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 2.5
+step = 0.05
+value = 1.0
+
+[node name="MouseSensValueLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/MouseSensRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="CameraSensRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CameraSensLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/CameraSensRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Camera Sensitivity"
+
+[node name="CameraSensSlider" type="HSlider" parent="VBox/SettingsScroll/SettingsRows/CameraSensRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.3
+max_value = 2.5
+step = 0.05
+value = 1.0
+
+[node name="CameraSensValueLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/CameraSensRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="InvertYRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InvertYLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/InvertYRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Invert Camera Y"
+
+[node name="InvertYCheck" type="CheckButton" parent="VBox/SettingsScroll/SettingsRows/InvertYRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Off"
+
+[node name="DividerControls" type="HSeparator" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+
+[node name="ControlsSectionLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "BASIC CONTROLS (CLICK TO REMAP)"
+
+[node name="JumpBindRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="JumpLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/JumpBindRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Jump"
+
+[node name="BindJumpButton" type="Button" parent="VBox/SettingsScroll/SettingsRows/JumpBindRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+mouse_default_cursor_shape = 2
+text = "Space"
+
+[node name="SprintBindRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SprintLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/SprintBindRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Sprint"
+
+[node name="BindSprintButton" type="Button" parent="VBox/SettingsScroll/SettingsRows/SprintBindRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+mouse_default_cursor_shape = 2
+text = "Shift"
+
+[node name="InteractBindRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InteractLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/InteractBindRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Interact"
+
+[node name="BindInteractButton" type="Button" parent="VBox/SettingsScroll/SettingsRows/InteractBindRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+mouse_default_cursor_shape = 2
+text = "E"
+
+[node name="AttackBindRow" type="HBoxContainer" parent="VBox/SettingsScroll/SettingsRows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AttackLabel" type="Label" parent="VBox/SettingsScroll/SettingsRows/AttackBindRow"]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Relic Strike"
+
+[node name="BindAttackButton" type="Button" parent="VBox/SettingsScroll/SettingsRows/AttackBindRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+mouse_default_cursor_shape = 2
+text = "F"
+
+[node name="FeedbackLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="ActionsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="DefaultsButton" type="Button" parent="VBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "DEFAULTS"
+
+[node name="BackButton" type="Button" parent="VBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "BACK"

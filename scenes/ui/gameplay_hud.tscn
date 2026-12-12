@@ -1,0 +1,476 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/gameplay_hud.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="3_settings_scene"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.08, 0.055, 0.11, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.56, 0.25, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.84, 0.24, 0.28, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inset_summary"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.031, 0.051, 0.106, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.66, 0.53, 0.26, 0.72)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GameplayHUD" type="CanvasLayer"]
+script = ExtResource("2_script")
+
+[node name="RootUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="TopLeftMargin" type="MarginContainer" parent="RootUI"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 460.0
+offset_bottom = 178.0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+
+[node name="InfoPanel" type="PanelContainer" parent="RootUI/TopLeftMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootUI/TopLeftMargin/InfoPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="ModeLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 12
+text = "SINGLE PLAYER  •  MAIN LEVEL 1 — STAGE 1"
+
+[node name="TitleLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.85, 0.46, 1)
+theme_override_font_sizes/font_size = 19
+text = "FOREST ENTRANCE"
+
+[node name="HealthRow" type="HBoxContainer" parent="RootUI/TopLeftMargin/InfoPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="HealthLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox/HealthRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "HP"
+
+[node name="HealthBar" type="ProgressBar" parent="RootUI/TopLeftMargin/InfoPanel/VBox/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthValueLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "100 / 100"
+horizontal_alignment = 2
+
+[node name="InventoryRow" type="HBoxContainer" parent="RootUI/TopLeftMargin/InfoPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="CoinsLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox/InventoryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.38, 1)
+theme_override_font_sizes/font_size = 15
+text = "Coins: 0"
+
+[node name="KeysLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox/InventoryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Keys: None"
+
+[node name="ObjectiveLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Follow the stone pathway, solve the switch gate, and reach the Forest Gate."
+
+[node name="ControlsLabel" type="Label" parent="RootUI/TopLeftMargin/InfoPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.84, 0.88)
+theme_override_font_sizes/font_size = 11
+text = "WASD: Move • Shift: Sprint • Space: Jump • F/Click: Attack • E: Interact • Esc: Pause"
+
+[node name="BottomStack" type="VBoxContainer" parent="RootUI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -132.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="EventToastPanel" type="PanelContainer" parent="RootUI/BottomStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="EventToastLabel" type="Label" parent="RootUI/BottomStack/EventToastPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Event notification"
+
+[node name="InteractPromptPanel" type="PanelContainer" parent="RootUI/BottomStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="InteractPromptLabel" type="Label" parent="RootUI/BottomStack/InteractPromptPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.46, 1)
+theme_override_font_sizes/font_size = 16
+text = "[E] Interact"
+
+[node name="VictoryScrim" type="ColorRect" parent="RootUI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.032, 0.078, 0.76)
+
+[node name="CenterOverlays" type="CenterContainer" parent="RootUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PausePanel" type="PanelContainer" parent="RootUI/CenterOverlays"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootUI/CenterOverlays/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="RootUI/CenterOverlays/PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.85, 0.46, 1)
+theme_override_font_sizes/font_size = 24
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="RootUI/CenterOverlays/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+text = "RESUME"
+
+[node name="PauseSettingsButton" type="Button" parent="RootUI/CenterOverlays/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="PauseRestartButton" type="Button" parent="RootUI/CenterOverlays/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+text = "RESTART STAGE"
+
+[node name="PauseExitButton" type="Button" parent="RootUI/CenterOverlays/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+text = "BACK TO LEVEL SELECT"
+
+[node name="PauseSettingsPanel" parent="RootUI/CenterOverlays" instance=ExtResource("3_settings_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FailurePanel" type="PanelContainer" parent="RootUI/CenterOverlays"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootUI/CenterOverlays/FailurePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="RootUI/CenterOverlays/FailurePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.42, 0.38, 1)
+theme_override_font_sizes/font_size = 24
+text = "YOU WERE DEFEATED"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="RootUI/CenterOverlays/FailurePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Return to your last checkpoint or restart the stage."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CheckpointButton" type="Button" parent="RootUI/CenterOverlays/FailurePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "RESTART AT CHECKPOINT"
+
+[node name="FailRestartButton" type="Button" parent="RootUI/CenterOverlays/FailurePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "RESTART STAGE"
+
+[node name="FailExitButton" type="Button" parent="RootUI/CenterOverlays/FailurePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK TO LEVEL SELECT"
+
+[node name="StageCompletePanel" type="PanelContainer" parent="RootUI/CenterOverlays"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootUI/CenterOverlays/StageCompletePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="RootUI/CenterOverlays/StageCompletePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.85, 0.46, 1)
+theme_override_font_sizes/font_size = 26
+text = "STAGE COMPLETE!"
+horizontal_alignment = 1
+
+[node name="CompleteSubtitle" type="Label" parent="RootUI/CenterOverlays/StageCompletePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Forest Entrance cleared!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NextStageButton" type="Button" parent="RootUI/CenterOverlays/StageCompletePanel/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NEXT STAGE →"
+
+[node name="ContinueButton" type="Button" parent="RootUI/CenterOverlays/StageCompletePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK TO LEVEL SELECT"
+
+[node name="ReplayButton" type="Button" parent="RootUI/CenterOverlays/StageCompletePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "REPLAY STAGE"
+
+[node name="VictoryPanel" type="PanelContainer" parent="RootUI/CenterOverlays"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootUI/CenterOverlays/VictoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VictoryBannerTag" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 12
+text = "REALM CONQUERED  •  MAIN LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="VictoryTitle" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.46, 1)
+theme_override_font_sizes/font_size = 31
+text = "LEVEL COMPLETED!"
+horizontal_alignment = 1
+
+[node name="VictoryLevelLabel" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.91, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "LEVEL 1 – The Forgotten Forest"
+horizontal_alignment = 1
+
+[node name="VictoryIcon" type="TextureRect" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VictoryRewardLabel" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_font_sizes/font_size = 17
+text = "Main Treasure Claimed: Emerald Compass"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VictorySummaryBox" type="PanelContainer" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inset_summary")
+
+[node name="SummaryVBox" type="VBoxContainer" parent="RootUI/CenterOverlays/VictoryPanel/VBox/VictorySummaryBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="VictoryStagesLabel" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox/VictorySummaryBox/SummaryVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.85, 0.78, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "✓ Stage 1  •  ✓ Stage 2  •  ✓ Stage 3  •  ✓ Stage 4"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VictoryRewardsSummaryLabel" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox/VictorySummaryBox/SummaryVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.44, 1)
+theme_override_font_sizes/font_size = 13
+text = "Coins This Run: 0  •  Total Saved Coins: 0"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VictoryUnlockBanner" type="PanelContainer" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inset_summary")
+
+[node name="VictoryUnlockLabel" type="Label" parent="RootUI/CenterOverlays/VictoryPanel/VBox/VictoryUnlockBanner"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+text = "NEXT LEVEL UNLOCKED: LEVEL 2 – The Lost Kingdom!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartNextLevelButton" type="Button" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+text = "START LEVEL 2 →"
+
+[node name="ActionsRow" type="HBoxContainer" parent="RootUI/CenterOverlays/VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="VictoryContinueButton" type="Button" parent="RootUI/CenterOverlays/VictoryPanel/VBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(235, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "RETURN TO LEVEL SELECT"
+
+[node name="VictoryReplayButton" type="Button" parent="RootUI/CenterOverlays/VictoryPanel/VBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(215, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "REPLAY TREASURE ROOM"

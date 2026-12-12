@@ -1,0 +1,283 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/character_select_screen.gd" id="2_script"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_char"]
+sky_top_color = Color(0.11, 0.18, 0.22, 1)
+sky_horizon_color = Color(0.24, 0.36, 0.38, 1)
+ground_bottom_color = Color(0.05, 0.08, 0.08, 1)
+ground_horizon_color = Color(0.16, 0.24, 0.25, 1)
+
+[sub_resource type="Sky" id="Sky_char"]
+sky_material = SubResource("ProceduralSkyMaterial_char")
+
+[sub_resource type="Environment" id="Environment_char"]
+background_mode = 2
+sky = SubResource("Sky_char")
+ambient_light_source = 3
+ambient_light_color = Color(0.42, 0.46, 0.50, 1)
+ambient_light_energy = 0.85
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pedestal"]
+albedo_color = Color(0.22, 0.26, 0.28, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim"]
+albedo_color = Color(0.68, 0.55, 0.29, 1)
+metallic = 0.78
+roughness = 0.32
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pedestal"]
+material = SubResource("StandardMaterial3D_pedestal")
+top_radius = 0.85
+bottom_radius = 0.96
+height = 0.24
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ring"]
+material = SubResource("StandardMaterial3D_trim")
+top_radius = 0.88
+bottom_radius = 0.88
+height = 0.04
+radial_segments = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vp_frame"]
+bg_color = Color(0.035, 0.058, 0.125, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.62, 0.29, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CharacterSelectScreen" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+script = ExtResource("2_script")
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HeaderBox" type="VBoxContainer" parent="RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="RootVBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_font_sizes/font_size = 26
+text = "CHOOSE YOUR ADVENTURER"
+horizontal_alignment = 1
+
+[node name="SubHeaderLabel" type="Label" parent="RootVBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.82, 0.74, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "Drag the 3D preview to rotate  •  Unlock heroes by conquering the Sunken Realm"
+horizontal_alignment = 1
+
+[node name="RosterRow" type="HBoxContainer" parent="RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MainHBox" type="HBoxContainer" parent="RootVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PreviewColumn" type="VBoxContainer" parent="RootVBox/MainHBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviewFrame" type="PanelContainer" parent="RootVBox/MainHBox/PreviewColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 326)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vp_frame")
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 13
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer"]
+unique_name_in_owner = true
+own_world_3d = true
+msaa_3d = 2
+size = Vector2i(356, 322)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport"]
+environment = SubResource("Environment_char")
+
+[node name="PreviewCamera" type="Camera3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 0, 1.30, 2.95)
+fov = 38.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 3, 5, 4)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.55
+
+[node name="RimLight" type="OmniLight3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.8, -1.4)
+light_color = Color(0.62, 0.78, 0.82, 1)
+light_energy = 1.65
+omni_range = 6.0
+
+[node name="PreviewPedestal" type="Node3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport"]
+
+[node name="BaseMesh" type="MeshInstance3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport/PreviewPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CylinderMesh_pedestal")
+
+[node name="GoldTrimMesh" type="MeshInstance3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport/PreviewPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+mesh = SubResource("CylinderMesh_ring")
+
+[node name="Turntable" type="Node3D" parent="RootVBox/MainHBox/PreviewColumn/PreviewFrame/PreviewViewportContainer/PreviewViewport"]
+unique_name_in_owner = true
+
+[node name="RotateControls" type="HBoxContainer" parent="RootVBox/MainHBox/PreviewColumn"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RotateLeftButton" type="Button" parent="RootVBox/MainHBox/PreviewColumn/RotateControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(126, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "⟲ ROTATE"
+
+[node name="RotateRightButton" type="Button" parent="RootVBox/MainHBox/PreviewColumn/RotateControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(126, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "ROTATE ⟳"
+
+[node name="DetailsPanel" type="PanelContainer" parent="RootVBox/MainHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(430, 326)
+layout_mode = 2
+
+[node name="DetailsVBox" type="VBoxContainer" parent="RootVBox/MainHBox/DetailsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CharTitleLabel" type="Label" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "MALE ADVENTURER  •  RELIC SEEKER"
+
+[node name="CharNameLabel" type="Label" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.86, 0.52, 1)
+theme_override_font_sizes/font_size = 24
+text = "Kaelen Vanguard"
+
+[node name="Divider" type="HSeparator" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+layout_mode = 2
+
+[node name="CharDescLabel" type="Label" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.79, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "Seasoned explorer."
+autowrap_mode = 3
+
+[node name="AbilitiesHeader" type="Label" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "AVAILABLE ABILITIES"
+
+[node name="AbilitiesList" type="VBoxContainer" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="UnlockStatusLabel" type="Label" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "Status: Unlocked & Ready"
+autowrap_mode = 3
+
+[node name="PlaceholderNoteLabel" type="Label" parent="RootVBox/MainHBox/DetailsPanel/DetailsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.78, 0.84)
+theme_override_font_sizes/font_size = 11
+text = "3D Rig Note: Temporary articulated placeholder — ready for final .glb swap."
+autowrap_mode = 3
+
+[node name="FeedbackLabel" type="Label" parent="RootVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionsRow" type="HBoxContainer" parent="RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BackButton" type="Button" parent="RootVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "BACK"
+
+[node name="SelectButton" type="Button" parent="RootVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "SELECT HERO"
+
+[node name="ContinueButton" type="Button" parent="RootVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "CONTINUE →"

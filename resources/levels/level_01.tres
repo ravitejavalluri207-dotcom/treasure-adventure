@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_data.gd" id="1_level_script"]
+[ext_resource type="Script" path="res://scripts/managers/stage_data.gd" id="2_stage_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_level_ruins.svg" id="3_icon"]
+
+[sub_resource type="Resource" id="StageData_1"]
+script = ExtResource("2_stage_script")
+stage_id = "level_1_stage_1"
+stage_number = 1
+stage_name = "Forest Entrance"
+description = "Cross the mossy threshold into the ancient woods."
+artwork_id = "level_1_stage_1"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_1_stage_1_forest_entrance.tscn"
+
+[sub_resource type="Resource" id="StageData_2"]
+script = ExtResource("2_stage_script")
+stage_id = "level_1_stage_2"
+stage_number = 2
+stage_name = "Hidden Cave"
+description = "Navigate glowing subterranean caverns beneath the roots."
+artwork_id = "level_1_stage_2"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_1_stage_2_hidden_cave.tscn"
+
+[sub_resource type="Resource" id="StageData_3"]
+script = ExtResource("2_stage_script")
+stage_id = "level_1_stage_3"
+stage_number = 3
+stage_name = "Ancient Temple"
+description = "Brave the overgrown sanctuary of forgotten guardians."
+artwork_id = "level_1_stage_3"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_1_stage_3_ancient_temple.tscn"
+
+[sub_resource type="Resource" id="StageData_4"]
+script = ExtResource("2_stage_script")
+stage_id = "level_1_stage_4"
+stage_number = 4
+stage_name = "Treasure Room"
+description = "Unlock the inner sanctum holding the Emerald Compass."
+artwork_id = "level_1_stage_4"
+is_treasure_stage = true
+scene_path = "res://scenes/levels/level_1_stage_4_treasure_room.tscn"
+
+[resource]
+script = ExtResource("1_level_script")
+level_id = "level_1"
+level_number = 1
+level_name = "The Forgotten Forest"
+subtitle = "LEVEL 1"
+description = "Moss-clad ruins, emerald glades, and crystal caverns guarding the Emerald Compass."
+treasure_name = "Emerald Compass"
+accent_color = Color(0.26, 0.85, 0.72, 1)
+card_tint = Color(0.055, 0.145, 0.165, 1)
+icon = ExtResource("3_icon")
+stages = Array[ExtResource("2_stage_script")]([SubResource("StageData_1"), SubResource("StageData_2"), SubResource("StageData_3"), SubResource("StageData_4")])

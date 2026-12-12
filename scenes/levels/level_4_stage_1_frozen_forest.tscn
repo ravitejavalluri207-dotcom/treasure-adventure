@@ -1,0 +1,268 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/configurable_stage.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gameplay_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gold_coin.tscn" id="4_coin"]
+[ext_resource type="PackedScene" path="res://scenes/objects/treasure_chest.tscn" id="5_chest"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="6_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/forest_sentinel.tscn" id="7_sentinel"]
+[ext_resource type="PackedScene" path="res://scenes/objects/floor_trap.tscn" id="8_floor_trap"]
+[ext_resource type="PackedScene" path="res://scenes/objects/moving_trap.tscn" id="9_moving_trap"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hidden_symbol.tscn" id="10_symbol"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puzzle_switch.tscn" id="11_switch"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puzzle_gate.tscn" id="12_gate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/stage_exit_portal.tscn" id="13_exit"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_stage"]
+sky_top_color = Color(0.03, 0.08, 0.20, 1)
+sky_horizon_color = Color(0.14, 0.36, 0.48, 1)
+ground_bottom_color = Color(0.03, 0.08, 0.20, 1)
+ground_horizon_color = Color(0.14, 0.36, 0.48, 1)
+
+[sub_resource type="Sky" id="Sky_stage"]
+sky_material = SubResource("ProceduralSkyMaterial_stage")
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 2
+sky = SubResource("Sky_stage")
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.92, 1, 1)
+ambient_light_energy = 0.72
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.2
+fog_enabled = true
+fog_light_color = Color(0.12, 0.28, 0.40, 1)
+fog_density = 0.016
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.42, 0.56, 0.68, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.22, 0.36, 0.48, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim"]
+albedo_color = Color(0.52, 0.92, 1, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orb_glow"]
+albedo_color = Color(0.48, 0.92, 1, 1)
+emission_enabled = true
+emission = Color(0.48, 0.92, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector2(82, 82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(82, 2, 82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(38, 10, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(2, 10, 68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_seg"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(14, 4.4, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_seg"]
+size = Vector3(14, 5.0, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+material = SubResource("StandardMaterial3D_trim")
+size = Vector3(5.2, 0.7, 5.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(5.2, 0.7, 5.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+material = SubResource("StandardMaterial3D_wall")
+top_radius = 0.45
+bottom_radius = 0.58
+height = 4.8
+radial_segments = 10
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pillar"]
+radius = 0.58
+height = 4.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_emitter"]
+material = SubResource("StandardMaterial3D_orb_glow")
+radius = 0.34
+height = 0.68
+
+[node name="FrozenForest" type="Node3D"]
+script = ExtResource("1_script")
+level_id = "level_4"
+stage_id = "level_4_stage_1"
+stage_title = "FROZEN FOREST"
+objective_text = "Explore aurora-lit pines, discover 3 Frostbound Sigils, and dodge ice floor traps."
+next_stage_id = "level_4_stage_2"
+music_track = "frozen"
+track_symbols = true
+symbols_label = "Frostbound Sigils"
+track_switches = false
+switches_label = "Mechanisms"
+track_light_puzzle = false
+light_label = "Light Reflection"
+track_sequence_puzzle = false
+sequence_label = "Rune Sequence"
+track_defeat_guardians = false
+guardians_label = "Defeat Guardian"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_stage")
+
+[node name="StageSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.32899, 0.470615, 0, 0.819152, 0.573576, -0.573576, -0.469846, 0.67101, 14, 20, 12)
+light_color = Color(0.72, 0.92, 1, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="CenterGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+light_color = Color(0.48, 0.92, 1, 1)
+light_energy = 1.6
+omni_range = 24.0
+
+[node name="SanctumGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0, -16)
+light_color = Color(0.52, 0.92, 1, 1)
+light_energy = 1.8
+omni_range = 22.0
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Terrain"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/Floor"]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="Terrain"]
+
+[node name="North" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -29)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="South" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 25)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="West" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, -2)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="East" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, -2)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="PillarNW" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 2.4, -10.0)
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/PillarNW"]
+mesh = SubResource("CylinderMesh_pillar")
+[node name="Col" type="CollisionShape3D" parent="Terrain/PillarNW"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="PillarNE" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.4, -10.0)
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/PillarNE"]
+mesh = SubResource("CylinderMesh_pillar")
+[node name="Col" type="CollisionShape3D" parent="Terrain/PillarNE"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="AlcoveWallW" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -8.5, 2.2, 4.0)
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/AlcoveWallW"]
+mesh = SubResource("BoxMesh_wall_seg")
+[node name="Col" type="CollisionShape3D" parent="Terrain/AlcoveWallW"]
+shape = SubResource("BoxShape3D_wall_seg")
+
+[node name="PlatformEast" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.55, 1.5)
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/PlatformEast"]
+mesh = SubResource("BoxMesh_platform")
+[node name="Col" type="CollisionShape3D" parent="Terrain/PlatformEast"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="GameplayObjects" type="Node3D" parent="."]
+
+[node name="Coin1" parent="GameplayObjects" instance=ExtResource("4_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.0)
+
+[node name="Coin2" parent="GameplayObjects" instance=ExtResource("4_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 6.0)
+
+[node name="Coin3" parent="GameplayObjects" instance=ExtResource("4_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -8.0)
+
+[node name="StageChest" parent="GameplayObjects" instance=ExtResource("5_chest")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -9.0, 0, 14.0)
+chest_name = "Explorer Reliquary"
+coin_reward = 10
+heal_amount = 35
+
+[node name="StageCheckpoint" parent="GameplayObjects" instance=ExtResource("6_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 8.0)
+checkpoint_name = "FROZEN FOREST Midpoint"
+
+[node name="StageGuardian" parent="GameplayObjects" instance=ExtResource("7_sentinel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.35, -13.5)
+guardian_name = "Glacial Stalker"
+max_health = 105
+visual_scale = 1
+is_boss = false
+patrol_offset = Vector3(6, 0, 0)
+chase_speed = 4.2
+attack_damage = 28
+
+[node name="Sym1" parent="GameplayObjects" instance=ExtResource("10_symbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 6.2)
+symbol_name = "West Seal Emblem"
+glow_color = Color(0.48, 0.92, 1, 1)
+
+[node name="Sym2" parent="GameplayObjects" instance=ExtResource("10_symbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.9, 1.5)
+symbol_name = "Elevated Relic Emblem"
+glow_color = Color(0.48, 0.92, 1, 1)
+
+[node name="Sym3" parent="GameplayObjects" instance=ExtResource("10_symbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 0, -16.5)
+symbol_name = "North Sanctum Emblem"
+glow_color = Color(0.48, 0.92, 1, 1)
+
+[node name="TrapA" parent="GameplayObjects" instance=ExtResource("8_floor_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 9.5)
+cycle_interval = 2.6
+
+[node name="TrapB" parent="GameplayObjects" instance=ExtResource("8_floor_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -3.5)
+cycle_interval = 2.4
+phase_offset = 1.0
+
+[node name="SweepTrap" parent="GameplayObjects" instance=ExtResource("9_moving_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -18.5)
+move_offset = Vector3(9, 0, 0)
+cycle_speed = 1.7
+
+
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 21)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 21)
+
+[node name="StageExitPortal" parent="." instance=ExtResource("13_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -24.5)
+
+[node name="GameplayHUD" parent="." instance=ExtResource("3_hud")]

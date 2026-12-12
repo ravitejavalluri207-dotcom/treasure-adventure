@@ -1,0 +1,147 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/main_treasure_pedestal.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_marble"]
+albedo_color = Color(0.18, 0.22, 0.3, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coffer"]
+albedo_color = Color(0.16, 0.11, 0.22, 1)
+metallic = 0.25
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(1, 0.84, 0.3, 1)
+metallic = 0.85
+roughness = 0.18
+emission_enabled = true
+emission = Color(1, 0.72, 0.18, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emerald"]
+albedo_color = Color(0.32, 0.96, 0.78, 1)
+metallic = 0.25
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.18, 0.94, 0.72, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth"]
+material = SubResource("StandardMaterial3D_marble")
+size = Vector3(1.8, 1.05, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plinth"]
+size = Vector3(1.8, 1.15, 1.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chest_base"]
+material = SubResource("StandardMaterial3D_coffer")
+size = Vector3(1.15, 0.52, 0.78)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chest_lid"]
+material = SubResource("StandardMaterial3D_gold")
+size = Vector3(1.18, 0.26, 0.82)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+material = SubResource("StandardMaterial3D_gold")
+inner_radius = 0.48
+outer_radius = 0.62
+rings = 20
+ring_segments = 10
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparkles"]
+emission_shape = 1
+emission_sphere_radius = 1.2
+direction = Vector3(0, 1, 0)
+spread = 55.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.08, 0)
+scale_min = 0.6
+scale_max = 1.6
+color = Color(1, 0.88, 0.42, 0.95)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+shading_mode = 0
+albedo_color = Color(1, 0.88, 0.45, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+radius = 0.055
+height = 0.11
+radial_segments = 6
+rings = 4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.9
+
+[node name="MainTreasurePedestal" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="AltarBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AltarBody"]
+mesh = SubResource("BoxMesh_plinth")
+
+[node name="Collision" type="CollisionShape3D" parent="AltarBody"]
+shape = SubResource("BoxShape3D_plinth")
+
+[node name="GoldTrim" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+size = Vector3(1.92, 0.12, 1.92)
+material = SubResource("StandardMaterial3D_gold")
+
+[node name="ChestBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("BoxMesh_chest_base")
+
+[node name="LidPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, -0.39)
+
+[node name="LidMesh" type="MeshInstance3D" parent="LidPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0.39)
+mesh = SubResource("BoxMesh_chest_lid")
+
+[node name="RelicVisual" type="Node3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 2.32, 0)
+
+[node name="CompassRing" type="MeshInstance3D" parent="RelicVisual"]
+mesh = SubResource("TorusMesh_ring")
+
+[node name="EmeraldTop" type="CSGCylinder3D" parent="RelicVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+radius = 0.28
+height = 0.56
+sides = 4
+cone = true
+material = SubResource("StandardMaterial3D_emerald")
+
+[node name="EmeraldBottom" type="CSGCylinder3D" parent="RelicVisual"]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, -0.28, 0)
+radius = 0.28
+height = 0.56
+sides = 4
+cone = true
+material = SubResource("StandardMaterial3D_emerald")
+
+[node name="RelicLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+light_color = Color(0.42, 0.96, 0.78, 1)
+light_energy = 2.6
+omni_range = 11.0
+
+[node name="SparkleParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+amount = 48
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_sparkles")
+draw_pass_1 = SubResource("SphereMesh_spark")
+
+[node name="InteractZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("SphereShape3D_interact")

@@ -1,0 +1,102 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/level_select_screen.gd" id="2_script"]
+
+[node name="LevelSelectScreen" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+script = ExtResource("2_script")
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HeaderBanner" type="PanelContainer" parent="RootVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HeaderHBox" type="HBoxContainer" parent="RootVBox/HeaderBanner"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="TitleGroup" type="VBoxContainer" parent="RootVBox/HeaderBanner/HeaderHBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderLabel" type="Label" parent="RootVBox/HeaderBanner/HeaderHBox/TitleGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_font_sizes/font_size = 24
+text = "WORLD ATLAS  •  SINGLE PLAYER"
+
+[node name="SubHeaderLabel" type="Label" parent="RootVBox/HeaderBanner/HeaderHBox/TitleGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.81, 0.72, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "Select an unlocked realm to view its 4 stages and main treasure"
+
+[node name="ModeProgressLabel" type="Label" parent="RootVBox/HeaderBanner/HeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.32, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "Realms Unlocked: 1 / 5  •  Coins: 0"
+horizontal_alignment = 2
+
+[node name="LevelsGrid" type="GridContainer" parent="RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 5
+
+[node name="StatusLabel" type="Label" parent="RootVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionsRow" type="HBoxContainer" parent="RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BackButton" type="Button" parent="RootVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "BACK"
+
+[node name="HeroesButton" type="Button" parent="RootVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "CHANGE HERO"
+
+[node name="ResetButton" type="Button" parent="RootVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "RESET PROGRESS"

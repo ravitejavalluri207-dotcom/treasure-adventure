@@ -1,0 +1,552 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/forest_entrance.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/stage_exit_portal.tscn" id="3_exit_portal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mysterious_relic.tscn" id="4_relic_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gameplay_hud.tscn" id="5_hud_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gold_coin.tscn" id="6_coin_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/treasure_chest.tscn" id="7_chest_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/key_pickup.tscn" id="8_key_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/locked_door.tscn" id="9_door_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puzzle_switch.tscn" id="10_switch_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puzzle_gate.tscn" id="11_gate_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="12_checkpoint_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/forest_sentinel.tscn" id="13_sentinel_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hidden_symbol.tscn" id="14_symbol_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/floor_trap.tscn" id="15_trap_scene"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_forest"]
+sky_top_color = Color(0.22, 0.39, 0.44, 1)
+sky_horizon_color = Color(0.54, 0.74, 0.76, 1)
+sky_curve = 0.18
+ground_bottom_color = Color(0.06, 0.11, 0.10, 1)
+ground_horizon_color = Color(0.20, 0.34, 0.33, 1)
+sun_angle_max = 22.0
+
+[sub_resource type="Sky" id="Sky_forest"]
+sky_material = SubResource("ProceduralSkyMaterial_forest")
+
+[sub_resource type="Environment" id="Environment_forest"]
+background_mode = 2
+sky = SubResource("Sky_forest")
+ambient_light_source = 3
+ambient_light_color = Color(0.28, 0.44, 0.46, 1)
+ambient_light_energy = 0.78
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.12
+glow_hdr_threshold = 1.05
+fog_enabled = true
+fog_light_color = Color(0.24, 0.41, 0.44, 1)
+fog_light_energy = 0.92
+fog_density = 0.017
+fog_sky_affect = 0.60
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.10, 0.17, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector2(110, 110)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(110, 2, 110)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(52, 10, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(2, 10, 68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paver"]
+albedo_color = Color(0.28, 0.34, 0.36, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moss_stone"]
+albedo_color = Color(0.21, 0.28, 0.27, 1)
+roughness = 0.90
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amber_orb"]
+albedo_color = Color(1, 0.78, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.2, 1)
+emission_energy_multiplier = 2.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teal_rune"]
+albedo_color = Color(0.38, 0.96, 0.88, 1)
+emission_enabled = true
+emission = Color(0.2, 0.9, 0.8, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_paver"]
+material = SubResource("StandardMaterial3D_paver")
+size = Vector3(2.8, 0.08, 2.3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ruin_pillar"]
+material = SubResource("StandardMaterial3D_moss_stone")
+top_radius = 0.42
+bottom_radius = 0.48
+height = 3.8
+radial_segments = 10
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ruin_pillar"]
+radius = 0.48
+height = 3.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_ruin_wall"]
+material = SubResource("StandardMaterial3D_moss_stone")
+size = Vector3(4.2, 1.9, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ruin_wall"]
+size = Vector3(4.2, 1.9, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_barrier_wall"]
+material = SubResource("StandardMaterial3D_moss_stone")
+size = Vector3(22.5, 3.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_barrier_wall"]
+size = Vector3(22.5, 4.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_top"]
+size = Vector3(6.8, 0.48, 5.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_ramp"]
+size = Vector3(11.0, 0.2, 4.4)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_motes"]
+emission_shape = 3
+emission_box_extents = Vector3(20, 4.5, 28)
+direction = Vector3(0, 1, 0)
+spread = 45.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.55
+gravity = Vector3(0, 0.04, 0)
+scale_min = 0.6
+scale_max = 1.3
+color = Color(0.9, 0.96, 0.58, 0.85)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mote_mat"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.96, 0.58, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mote"]
+material = SubResource("StandardMaterial3D_mote_mat")
+radius = 0.04
+height = 0.08
+radial_segments = 6
+rings = 4
+
+[node name="ForestEntrance" type="Node3D"]
+script = ExtResource("1_level_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_forest")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.798636, -0.352671, 0.487664, 0, 0.810042, 0.586372, -0.601815, -0.468298, 0.646928, 16, 22, 14)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.72
+shadow_enabled = true
+
+[node name="ForestFillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, 0.25, -0.433013, 0, 0.866025, 0.5, 0.5, 0.433013, -0.75, -14, 12, -12)
+light_color = Color(0.32, 0.56, 0.60, 1)
+light_energy = 0.58
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="ForestFloor" type="StaticBody3D" parent="Terrain"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/ForestFloor"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/ForestFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="Terrain"]
+
+[node name="NorthWall" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -34)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="SouthWall" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 30)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="WestWall" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4, -2)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="EastWall" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4, -2)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="PuzzleGateWallLeft" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 1.6, -4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/PuzzleGateWallLeft"]
+mesh = SubResource("BoxMesh_barrier_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/PuzzleGateWallLeft"]
+shape = SubResource("BoxShape3D_barrier_wall")
+
+[node name="PuzzleGateWallRight" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 1.6, -4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/PuzzleGateWallRight"]
+mesh = SubResource("BoxMesh_barrier_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/PuzzleGateWallRight"]
+shape = SubResource("BoxShape3D_barrier_wall")
+
+[node name="DoorWallLeft" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 1.6, -21.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/DoorWallLeft"]
+mesh = SubResource("BoxMesh_barrier_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/DoorWallLeft"]
+shape = SubResource("BoxShape3D_barrier_wall")
+
+[node name="DoorWallRight" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 1.6, -21.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/DoorWallRight"]
+mesh = SubResource("BoxMesh_barrier_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/DoorWallRight"]
+shape = SubResource("BoxShape3D_barrier_wall")
+
+[node name="ExitSanctuaryDais" type="Node3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.5)
+
+[node name="Step1Mesh" type="CSGBox3D" parent="Terrain/ExitSanctuaryDais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+size = Vector3(11.5, 0.16, 9.5)
+material = SubResource("StandardMaterial3D_moss_stone")
+
+[node name="Step2Mesh" type="CSGBox3D" parent="Terrain/ExitSanctuaryDais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.3)
+size = Vector3(9.0, 0.16, 7.2)
+material = SubResource("StandardMaterial3D_paver")
+
+[node name="Step3Mesh" type="CSGBox3D" parent="Terrain/ExitSanctuaryDais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.5)
+size = Vector3(6.8, 0.16, 5.2)
+material = SubResource("StandardMaterial3D_paver")
+
+[node name="DaisCollider" type="StaticBody3D" parent="Terrain/ExitSanctuaryDais"]
+
+[node name="TopPad" type="CollisionShape3D" parent="Terrain/ExitSanctuaryDais/DaisCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.5)
+shape = SubResource("BoxShape3D_step_top")
+
+[node name="FrontRamp" type="CollisionShape3D" parent="Terrain/ExitSanctuaryDais/DaisCollider"]
+transform = Transform3D(1, 0, 0, 0, 0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 0.15, 3.2)
+shape = SubResource("BoxShape3D_step_ramp")
+
+[node name="AncientPathway" type="Node3D" parent="."]
+
+[node name="Slab01" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 23)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab02" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.996, 0, 0.087, 0, 1, 0, -0.087, 0, 0.996, -0.2, 0.03, 20.1)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab03" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.978, 0, 0.208, 0, 1, 0, -0.208, 0, 0.978, -0.7, 0.03, 17.2)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab04" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -1.5, 0.03, 14.3)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab05" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.985, 0, 0.174, 0, 1, 0, -0.174, 0, 0.985, -2.1, 0.03, 11.4)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab06" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.996, 0, -0.087, 0, 1, 0, 0.087, 0, 0.996, -2.1, 0.03, 8.5)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab07" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.966, 0, -0.259, 0, 1, 0, 0.259, 0, 0.966, -1.6, 0.03, 5.6)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab08" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.927, 0, -0.375, 0, 1, 0, 0.375, 0, 0.927, -0.7, 0.03, 2.7)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab09" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.927, 0, -0.375, 0, 1, 0, 0.375, 0, 0.927, 0.4, 0.03, -0.2)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab10" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.966, 0, -0.259, 0, 1, 0, 0.259, 0, 0.966, 1.4, 0.03, -3.1)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab11" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.996, 0, -0.087, 0, 1, 0, 0.087, 0, 0.996, 1.9, 0.03, -6.0)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab12" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.996, 0, 0.087, 0, 1, 0, -0.087, 0, 0.996, 2.0, 0.03, -8.9)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab13" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 1.7, 0.03, -11.8)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab14" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.951, 0, 0.309, 0, 1, 0, -0.309, 0, 0.951, 1.1, 0.03, -14.7)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab15" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.985, 0, 0.174, 0, 1, 0, -0.174, 0, 0.985, 0.5, 0.03, -17.6)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab16" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(0.996, 0, 0.087, 0, 1, 0, -0.087, 0, 0.996, 0.1, 0.03, -20.5)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Slab17" type="MeshInstance3D" parent="AncientPathway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -23.3)
+mesh = SubResource("BoxMesh_paver")
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="EntranceGateLeft" type="StaticBody3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 1.9, 25.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/EntranceGateLeft"]
+mesh = SubResource("CylinderMesh_ruin_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/EntranceGateLeft"]
+shape = SubResource("CylinderShape3D_ruin_pillar")
+
+[node name="LanternOrb" type="CSGSphere3D" parent="Landmarks/EntranceGateLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+radius = 0.22
+material = SubResource("StandardMaterial3D_amber_orb")
+
+[node name="EntranceGateRight" type="StaticBody3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 1.9, 25.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/EntranceGateRight"]
+mesh = SubResource("CylinderMesh_ruin_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/EntranceGateRight"]
+shape = SubResource("CylinderShape3D_ruin_pillar")
+
+[node name="LanternOrb" type="CSGSphere3D" parent="Landmarks/EntranceGateRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+radius = 0.22
+material = SubResource("StandardMaterial3D_amber_orb")
+
+[node name="EntranceLight" type="OmniLight3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 24.5)
+light_color = Color(1, 0.72, 0.28, 1)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="RuinsAlcove" type="Node3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.5)
+
+[node name="WallBack" type="StaticBody3D" parent="Landmarks/RuinsAlcove"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -2.2, 0.95, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/RuinsAlcove/WallBack"]
+mesh = SubResource("BoxMesh_ruin_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/RuinsAlcove/WallBack"]
+shape = SubResource("BoxShape3D_ruin_wall")
+
+[node name="PillarA" type="StaticBody3D" parent="Landmarks/RuinsAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.6, 1.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/RuinsAlcove/PillarA"]
+mesh = SubResource("CylinderMesh_ruin_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/RuinsAlcove/PillarA"]
+shape = SubResource("CylinderShape3D_ruin_pillar")
+
+[node name="PillarB" type="StaticBody3D" parent="Landmarks/RuinsAlcove"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, 1.5, 1.4, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/RuinsAlcove/PillarB"]
+mesh = SubResource("CylinderMesh_ruin_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/RuinsAlcove/PillarB"]
+shape = SubResource("CylinderShape3D_ruin_pillar")
+
+[node name="MysteriousRelic" parent="Landmarks" instance=ExtResource("4_relic_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.5)
+discovery_message = "Ancient Waystone: 'Activate both rune switches to open the Ancient Rune Gate.'"
+
+[node name="PathArchLeft" type="StaticBody3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.9, -10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/PathArchLeft"]
+mesh = SubResource("CylinderMesh_ruin_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/PathArchLeft"]
+shape = SubResource("CylinderShape3D_ruin_pillar")
+
+[node name="RuneCap" type="CSGBox3D" parent="Landmarks/PathArchLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.44)
+size = Vector3(0.14, 1.8, 0.08)
+material = SubResource("StandardMaterial3D_teal_rune")
+
+[node name="PathArchRight" type="StaticBody3D" parent="Landmarks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.9, -10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmarks/PathArchRight"]
+mesh = SubResource("CylinderMesh_ruin_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmarks/PathArchRight"]
+shape = SubResource("CylinderShape3D_ruin_pillar")
+
+[node name="RuneCap" type="CSGBox3D" parent="Landmarks/PathArchRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.44)
+size = Vector3(0.14, 1.8, 0.08)
+material = SubResource("StandardMaterial3D_teal_rune")
+
+[node name="PathWaystone" parent="Landmarks" instance=ExtResource("4_relic_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -10.5)
+discovery_message = "Runestone Marker: 'Beware the Forest Sentinel guarding the Forest Gate Key!'"
+
+[node name="GameplayObjects" type="Node3D" parent="."]
+
+[node name="Coins" type="Node3D" parent="GameplayObjects"]
+
+[node name="Coin1" parent="GameplayObjects/Coins" instance=ExtResource("6_coin_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.1)
+
+[node name="Coin2" parent="GameplayObjects/Coins" instance=ExtResource("6_coin_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 17.2)
+
+[node name="Coin3" parent="GameplayObjects/Coins" instance=ExtResource("6_coin_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 14.3)
+
+[node name="Coin4" parent="GameplayObjects/Coins" instance=ExtResource("6_coin_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0, 5.2)
+
+[node name="Coin5" parent="GameplayObjects/Coins" instance=ExtResource("6_coin_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -6.0)
+
+[node name="Coin6" parent="GameplayObjects/Coins" instance=ExtResource("6_coin_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -13.0)
+
+[node name="Chests" type="Node3D" parent="GameplayObjects"]
+
+[node name="RuinsChest" parent="GameplayObjects/Chests" instance=ExtResource("7_chest_scene")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -6.4, 0, 1.8)
+chest_name = "Mossy Ruins Chest"
+coin_reward = 5
+heal_amount = 25
+
+[node name="GuardianChest" parent="GameplayObjects/Chests" instance=ExtResource("7_chest_scene")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 6.2, 0, -15.8)
+chest_name = "Guardian's Chest"
+coin_reward = 10
+heal_amount = 50
+
+[node name="CheckpointCourtyard" parent="GameplayObjects" instance=ExtResource("12_checkpoint_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 8.2)
+checkpoint_name = "Ruined Courtyard"
+
+[node name="CheckpointArchway" parent="GameplayObjects" instance=ExtResource("12_checkpoint_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -7.2)
+checkpoint_name = "Rune Gate Crossing"
+
+[node name="PuzzleSwitchWest" parent="GameplayObjects" instance=ExtResource("10_switch_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -0.5)
+switch_name = "West Rune Switch"
+
+[node name="PuzzleSwitchEast" parent="GameplayObjects" instance=ExtResource("10_switch_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -0.5)
+switch_name = "East Rune Switch"
+
+[node name="PuzzleGate" parent="GameplayObjects" instance=ExtResource("11_gate_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -4.5)
+gate_name = "Ancient Rune Gate"
+linked_switches = Array[NodePath]([NodePath("../PuzzleSwitchWest"), NodePath("../PuzzleSwitchEast")])
+
+[node name="ForestSentinel" parent="GameplayObjects" instance=ExtResource("13_sentinel_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.1, -14.0)
+patrol_offset = Vector3(8, 0, 0)
+
+[node name="ForestGateKey" parent="GameplayObjects" instance=ExtResource("8_key_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -13.2)
+key_id = "forest_gate_key"
+key_display_name = "Forest Gate Key"
+
+[node name="SanctuaryLockedDoor" parent="GameplayObjects" instance=ExtResource("9_door_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21.5)
+door_name = "Forest Sanctuary Door"
+required_key_id = "forest_gate_key"
+required_key_name = "Forest Gate Key"
+
+[node name="ForestSymbolWest" parent="GameplayObjects" instance=ExtResource("14_symbol_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 5.2)
+symbol_name = "Leafcrest Symbol"
+glow_color = Color(0.28, 0.94, 0.72, 1)
+
+[node name="ForestSymbolEast" parent="GameplayObjects" instance=ExtResource("14_symbol_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 1.8)
+symbol_name = "Sunroot Symbol"
+glow_color = Color(0.96, 0.84, 0.36, 1)
+
+[node name="ForestSymbolShrine" parent="GameplayObjects" instance=ExtResource("14_symbol_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 0, -17.5)
+symbol_name = "Elderwood Symbol"
+glow_color = Color(0.32, 0.96, 0.88, 1)
+
+[node name="TrapCourtyard" parent="GameplayObjects" instance=ExtResource("15_trap_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 5.6)
+cycle_interval = 2.8
+phase_offset = 0.0
+
+[node name="TrapGateApproach" parent="GameplayObjects" instance=ExtResource("15_trap_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -2.0)
+cycle_interval = 2.6
+phase_offset = 1.2
+
+[node name="TrapSanctuary" parent="GameplayObjects" instance=ExtResource("15_trap_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -17.0)
+cycle_interval = 2.4
+phase_offset = 0.6
+
+[node name="GeneratedForestProps" type="Node3D" parent="."]
+
+[node name="FoliageMultiMeshes" type="Node3D" parent="."]
+
+[node name="GrassMultiMesh" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+
+[node name="FernMultiMesh" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+
+[node name="FlowerMultiMesh" type="MultiMeshInstance3D" parent="FoliageMultiMeshes"]
+
+[node name="ForestFireflies" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+amount = 64
+lifetime = 5.0
+preprocess = 2.0
+process_material = SubResource("ParticleProcessMaterial_motes")
+draw_pass_1 = SubResource("SphereMesh_mote")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 23)
+
+[node name="Player" parent="." instance=ExtResource("2_player_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 23)
+
+[node name="StageExitPortal" parent="." instance=ExtResource("3_exit_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -28.5)
+
+[node name="GameplayHUD" parent="." instance=ExtResource("5_hud_scene")]

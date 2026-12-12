@@ -1,0 +1,97 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/managers/scene_transition.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.055, 0.09, 0.185, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.57, 0.26, 0.88)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.26, 0.85, 0.78, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="SceneTransition" type="CanvasLayer"]
+layer = 100
+script = ExtResource("2_script")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.031, 0.075, 0.98)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LoadingGem" type="Label" parent="Root/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 28
+text = "◆"
+horizontal_alignment = 1
+
+[node name="LoadingStatusLabel" type="Label" parent="Root/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.85, 0.46, 1)
+theme_override_font_sizes/font_size = 18
+text = "Loading Expedition..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LoadingProgressBar" type="ProgressBar" parent="Root/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+show_percentage = false
+
+[node name="LoadingTipLabel" type="Label" parent="Root/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.85, 0.88, 0.88)
+theme_override_font_sizes/font_size = 13
+text = "Hold Shift to Sprint  •  F / Left Click for Relic Strike  •  E to Interact"
+horizontal_alignment = 1
+autowrap_mode = 3

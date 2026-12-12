@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_data.gd" id="1_level_script"]
+[ext_resource type="Script" path="res://scripts/managers/stage_data.gd" id="2_stage_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_level_frozen.svg" id="3_icon"]
+
+[sub_resource type="Resource" id="StageData_1"]
+script = ExtResource("2_stage_script")
+stage_id = "level_4_stage_1"
+stage_number = 1
+stage_name = "Frozen Forest"
+description = "Tread through snow-draped pines, find 3 Frostbound Sigils, and dodge ice traps."
+artwork_id = "level_4_stage_1"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_4_stage_1_frozen_forest.tscn"
+
+[sub_resource type="Resource" id="StageData_2"]
+script = ExtResource("2_stage_script")
+stage_id = "level_4_stage_2"
+stage_number = 2
+stage_name = "Ice Cavern"
+description = "Cross glacial ledges to collect 4 Glacial Shards and reflect the Prism Beam."
+artwork_id = "level_4_stage_2"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_4_stage_2_ice_cavern.tscn"
+
+[sub_resource type="Resource" id="StageData_3"]
+script = ExtResource("2_stage_script")
+stage_id = "level_4_stage_3"
+stage_number = 3
+stage_name = "Frozen Castle"
+description = "Unlock keep gates, solve the Aurora Sequence, and defeat the Frostbound Knight."
+artwork_id = "level_4_stage_3"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_4_stage_3_frozen_castle.tscn"
+
+[sub_resource type="Resource" id="StageData_4"]
+script = ExtResource("2_stage_script")
+stage_id = "level_4_stage_4"
+stage_number = 4
+stage_name = "Crystal Treasure Room"
+description = "Unseal the Crystal Vault, defeat the Glacial Colossus, and recover the Crystal Heart."
+artwork_id = "level_4_stage_4"
+is_treasure_stage = true
+scene_path = "res://scenes/levels/level_4_stage_4_crystal_treasure_room.tscn"
+
+[resource]
+script = ExtResource("1_level_script")
+level_id = "level_4"
+level_number = 4
+level_name = "The Frozen Empire"
+subtitle = "LEVEL 4"
+description = "Aurora-lit pines, glacial bridges, and frostbound spires holding the Crystal Heart."
+treasure_name = "Crystal Heart"
+accent_color = Color(0.46, 0.86, 0.98, 1)
+card_tint = Color(0.065, 0.13, 0.225, 1)
+icon = ExtResource("3_icon")
+stages = Array[ExtResource("2_stage_script")]([SubResource("StageData_1"), SubResource("StageData_2"), SubResource("StageData_3"), SubResource("StageData_4")])

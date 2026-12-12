@@ -1,0 +1,297 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/hidden_cave.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gameplay_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/stage_exit_portal.tscn" id="4_exit"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gold_coin.tscn" id="5_coin"]
+[ext_resource type="PackedScene" path="res://scenes/objects/treasure_chest.tscn" id="6_chest"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="7_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hidden_symbol.tscn" id="8_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mirror_pedestal.tscn" id="9_mirror"]
+[ext_resource type="Script" path="res://scripts/objects/light_puzzle_controller.gd" id="10_light_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/floor_trap.tscn" id="11_trap"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/forest_sentinel.tscn" id="12_sentinel"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cave"]
+sky_top_color = Color(0.018, 0.028, 0.068, 1)
+sky_horizon_color = Color(0.055, 0.11, 0.19, 1)
+ground_bottom_color = Color(0.02, 0.028, 0.05, 1)
+ground_horizon_color = Color(0.045, 0.095, 0.16, 1)
+
+[sub_resource type="Sky" id="Sky_cave"]
+sky_material = SubResource("ProceduralSkyMaterial_cave")
+
+[sub_resource type="Environment" id="Environment_cave"]
+background_mode = 2
+sky = SubResource("Sky_cave")
+ambient_light_source = 3
+ambient_light_color = Color(0.14, 0.24, 0.38, 1)
+ambient_light_energy = 0.72
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.06, 0.12, 0.22, 1)
+fog_density = 0.026
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cave_floor"]
+albedo_color = Color(0.11, 0.135, 0.19, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cave_wall"]
+albedo_color = Color(0.14, 0.165, 0.225, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ledge"]
+albedo_color = Color(0.18, 0.28, 0.36, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crystal_glow"]
+albedo_color = Color(0.32, 0.96, 0.94, 1)
+emission_enabled = true
+emission = Color(0.24, 0.9, 0.92, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_cave_floor")
+size = Vector2(76, 76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(76, 2, 76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(38, 10, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(2, 10, 62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tunnel_wall"]
+material = SubResource("StandardMaterial3D_cave_wall")
+size = Vector3(17, 5.2, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tunnel_wall"]
+size = Vector3(17, 5.5, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ledge"]
+material = SubResource("StandardMaterial3D_ledge")
+size = Vector3(4.5, 0.7, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ledge"]
+size = Vector3(4.5, 0.7, 4.5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_emitter"]
+material = SubResource("StandardMaterial3D_crystal_glow")
+radius = 0.35
+height = 0.7
+
+[node name="HiddenCave" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cave")
+
+[node name="CaveKeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 10, 18, 12)
+light_color = Color(0.36, 0.68, 0.98, 1)
+light_energy = 0.85
+shadow_enabled = true
+
+[node name="CavernGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0, 2)
+light_color = Color(0.24, 0.88, 0.96, 1)
+light_energy = 1.9
+omni_range = 24.0
+
+[node name="DeepCrystalLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -14)
+light_color = Color(0.45, 0.56, 1, 1)
+light_energy = 1.9
+omni_range = 20.0
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="CaveFloor" type="StaticBody3D" parent="Terrain"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/CaveFloor"]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/CaveFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="Terrain"]
+
+[node name="North" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -29)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="South" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 26)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="West" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, -2)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="East" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, -2)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="TunnelWallSouthWest" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.5, 11.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/TunnelWallSouthWest"]
+mesh = SubResource("BoxMesh_tunnel_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/TunnelWallSouthWest"]
+shape = SubResource("BoxShape3D_tunnel_wall")
+
+[node name="TunnelWallMidEast" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.5, 2.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/TunnelWallMidEast"]
+mesh = SubResource("BoxMesh_tunnel_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/TunnelWallMidEast"]
+shape = SubResource("BoxShape3D_tunnel_wall")
+
+[node name="TunnelWallNorthWest" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.5, -13.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/TunnelWallNorthWest"]
+mesh = SubResource("BoxMesh_tunnel_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/TunnelWallNorthWest"]
+shape = SubResource("BoxShape3D_tunnel_wall")
+
+[node name="CrystalLedgeLow" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.55, 6.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/CrystalLedgeLow"]
+mesh = SubResource("BoxMesh_ledge")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/CrystalLedgeLow"]
+shape = SubResource("BoxShape3D_ledge")
+
+[node name="CrystalLedgeHigh" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1.35, 1.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/CrystalLedgeHigh"]
+mesh = SubResource("BoxMesh_ledge")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/CrystalLedgeHigh"]
+shape = SubResource("BoxShape3D_ledge")
+
+[node name="CaveProps" type="Node3D" parent="."]
+
+[node name="GameplayObjects" type="Node3D" parent="."]
+
+[node name="Crystal1" parent="GameplayObjects" instance=ExtResource("8_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 0, 15.5)
+symbol_name = "Sapphire Crystal Shard"
+glow_color = Color(0.28, 0.88, 1, 1)
+auto_collect_on_touch = true
+
+[node name="Crystal2" parent="GameplayObjects" instance=ExtResource("8_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1.7, 1.0)
+symbol_name = "Ledge Quartz Crystal"
+glow_color = Color(0.36, 0.98, 0.88, 1)
+auto_collect_on_touch = true
+
+[node name="Crystal3" parent="GameplayObjects" instance=ExtResource("8_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, -4.5)
+symbol_name = "Amethyst Grotto Crystal"
+glow_color = Color(0.75, 0.48, 1, 1)
+auto_collect_on_touch = true
+
+[node name="Crystal4" parent="GameplayObjects" instance=ExtResource("8_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0, -9.0)
+symbol_name = "Echo Tunnel Crystal"
+glow_color = Color(0.26, 0.95, 0.95, 1)
+auto_collect_on_touch = true
+
+[node name="Crystal5" parent="GameplayObjects" instance=ExtResource("8_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, -18.5)
+symbol_name = "Deep Core Crystal"
+glow_color = Color(0.42, 0.96, 0.72, 1)
+auto_collect_on_touch = true
+
+[node name="CrystalEmitter" type="Node3D" parent="GameplayObjects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -3.5)
+
+[node name="Orb" type="MeshInstance3D" parent="GameplayObjects/CrystalEmitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_emitter")
+
+[node name="MirrorWest" parent="GameplayObjects" instance=ExtResource("9_mirror")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -3.5)
+pedestal_name = "West Crystal Mirror"
+initial_step = 0
+expected_step = 3
+
+[node name="MirrorEast" parent="GameplayObjects" instance=ExtResource("9_mirror")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -9.0)
+pedestal_name = "North Crystal Mirror"
+initial_step = 2
+expected_step = 0
+
+[node name="CrystalReceiver" type="Node3D" parent="GameplayObjects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.5)
+
+[node name="Orb" type="MeshInstance3D" parent="GameplayObjects/CrystalReceiver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_emitter")
+
+[node name="ReceiverLight" type="OmniLight3D" parent="GameplayObjects/CrystalReceiver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(0.32, 0.96, 0.88, 1)
+light_energy = 0.4
+omni_range = 7.0
+
+[node name="LightPuzzleController" type="Node3D" parent="GameplayObjects"]
+script = ExtResource("10_light_ctrl")
+puzzle_name = "Cavern Light Beam"
+emitter_path = NodePath("../CrystalEmitter")
+mirror_paths = Array[NodePath]([NodePath("../MirrorWest"), NodePath("../MirrorEast")])
+receiver_path = NodePath("../CrystalReceiver")
+
+[node name="Coin1" parent="GameplayObjects" instance=ExtResource("5_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 11.0)
+
+[node name="Coin2" parent="GameplayObjects" instance=ExtResource("5_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.85, 6.0)
+
+[node name="Coin3" parent="GameplayObjects" instance=ExtResource("5_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
+
+[node name="MinerChest" parent="GameplayObjects" instance=ExtResource("6_chest")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -10.5, 0, 15.0)
+chest_name = "Crystal Miner Cache"
+coin_reward = 8
+heal_amount = 30
+
+[node name="CheckpointCave" parent="GameplayObjects" instance=ExtResource("7_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 2.5)
+checkpoint_name = "Crystal Mirror Chamber"
+
+[node name="TrapTunnel" parent="GameplayObjects" instance=ExtResource("11_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 7.5)
+cycle_interval = 2.6
+
+[node name="CaveSentinel" parent="GameplayObjects" instance=ExtResource("12_sentinel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.1, -13.0)
+guardian_name = "Crystal Lurker"
+max_health = 85
+patrol_offset = Vector3(6, 0, 0)
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 21)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 21)
+
+[node name="StageExitPortal" parent="." instance=ExtResource("4_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -24.0)
+
+[node name="GameplayHUD" parent="." instance=ExtResource("3_hud")]

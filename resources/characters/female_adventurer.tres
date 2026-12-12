@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/character_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/characters/character_female_placeholder.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = "lyra"
+display_name = "Lyra Sunweaver"
+title = "FEMALE ADVENTURER  •  ARCANE PATHFINDER"
+description = "An agile scholar of the Sunken Realm draped in a sage-green hooded cape, terracotta mantle, ivory tunic, and weathered leather gear."
+abilities = Array[String](["Sunweaver Agility — Swift traversal and crisp jumps", "Arcane Resonance — Activates rune puzzles and vaults", "Explorer Fortitude — 100 HP survival across all realms"])
+accent_color = Color(0.96, 0.72, 0.34, 1)
+unlocked_by_default = false
+unlock_level_id = "level_2"
+unlock_hint = "Complete LEVEL 2 – The Lost Kingdom to unlock"
+model_scene = ExtResource("2_model")
+is_placeholder_model = true
+placeholder_note = "Temporary articulated placeholder rig — ready to swap for a rigged .glb female adventurer model."

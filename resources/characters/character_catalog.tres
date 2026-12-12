@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterCatalog" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/character_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/managers/character_data.gd" id="2_data"]
+[ext_resource type="Resource" path="res://resources/characters/male_adventurer.tres" id="3_male"]
+[ext_resource type="Resource" path="res://resources/characters/female_adventurer.tres" id="4_female"]
+
+[resource]
+script = ExtResource("1_cat")
+characters = Array[ExtResource("2_data")]([ExtResource("3_male"), ExtResource("4_female")])

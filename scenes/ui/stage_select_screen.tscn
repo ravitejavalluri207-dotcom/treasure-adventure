@@ -1,0 +1,201 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/stage_select_screen.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prog_bg"]
+bg_color = Color(0.05, 0.085, 0.18, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.57, 0.26, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prog_fill"]
+bg_color = Color(0.28, 0.88, 0.80, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="StageSelectScreen" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 6
+script = ExtResource("2_script")
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LevelBanner" type="PanelContainer" parent="RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BannerVBox" type="VBoxContainer" parent="RootVBox/LevelBanner"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="RootVBox/LevelBanner/BannerVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LevelIcon" type="TextureRect" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="LevelTitleLabel" type="Label" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow/TitleBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 1 – The Forgotten Forest"
+
+[node name="LevelDescLabel" type="Label" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow/TitleBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.82, 0.74, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "Explore ancient woodland ruins and claim the Emerald Compass."
+autowrap_mode = 3
+
+[node name="ProgressBox" type="VBoxContainer" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="StageProgressLabel" type="Label" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow/ProgressBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "0 / 4 Stages Completed"
+horizontal_alignment = 2
+
+[node name="StageProgressBar" type="ProgressBar" parent="RootVBox/LevelBanner/BannerVBox/HeaderRow/ProgressBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_prog_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_prog_fill")
+max_value = 4.0
+show_percentage = false
+
+[node name="AdventureMapPanel" type="PanelContainer" parent="RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MapVBox" type="VBoxContainer" parent="RootVBox/AdventureMapPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapSubtitle" type="Label" parent="RootVBox/AdventureMapPanel/MapVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.62, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "EXPEDITION ROUTE  •  SELECT A STAGE TO INSPECT OR ENTER"
+horizontal_alignment = 1
+
+[node name="MapFlowContainer" type="HBoxContainer" parent="RootVBox/AdventureMapPanel/MapVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SelectedStagePanel" type="PanelContainer" parent="RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DetailRow" type="HBoxContainer" parent="RootVBox/SelectedStagePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SelectedStageArt" type="TextureRect" parent="RootVBox/SelectedStagePanel/DetailRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 84)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DetailTextVBox" type="VBoxContainer" parent="RootVBox/SelectedStagePanel/DetailRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="SelectedStageTitle" type="Label" parent="RootVBox/SelectedStagePanel/DetailRow/DetailTextVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_font_sizes/font_size = 18
+text = "STAGE 1 — Forest Entrance"
+
+[node name="SelectedStageDesc" type="Label" parent="RootVBox/SelectedStagePanel/DetailRow/DetailTextVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.84, 0.78, 0.94)
+theme_override_font_sizes/font_size = 14
+text = "Cross the mossy threshold into the ancient woods."
+autowrap_mode = 3
+
+[node name="SelectedStageMeta" type="Label" parent="RootVBox/SelectedStagePanel/DetailRow/DetailTextVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Status: Unlocked  •  Ready to Play"
+
+[node name="ActionButton" type="Button" parent="RootVBox/SelectedStagePanel/DetailRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+text = "ENTER STAGE →"
+
+[node name="StatusLabel" type="Label" parent="RootVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BackToLevelsButton" type="Button" parent="RootVBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "← BACK TO LEVELS"

@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/moving_trap.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.92, 0.25, 0.22, 1)
+emission_enabled = true
+emission = Color(0.85, 0.18, 0.15, 1)
+emission_energy_multiplier = 2.0
+metallic = 0.65
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+material = SubResource("StandardMaterial3D_blade")
+size = Vector3(2.2, 0.16, 0.42)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hub"]
+material = SubResource("StandardMaterial3D_blade")
+top_radius = 0.26
+bottom_radius = 0.34
+height = 0.9
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dmg"]
+size = Vector3(2.0, 0.95, 0.65)
+
+[node name="MovingTrap" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="HazardBody" type="Node3D" parent="."]
+
+[node name="HubMesh" type="MeshInstance3D" parent="HazardBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_hub")
+
+[node name="BladeVisual" type="MeshInstance3D" parent="HazardBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="DamageArea" type="Area3D" parent="HazardBody"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HazardBody/DamageArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_dmg")

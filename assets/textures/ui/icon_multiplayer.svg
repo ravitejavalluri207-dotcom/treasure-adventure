@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="bgGlowMp" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#22354a" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#0f1826" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#0a0f18" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="goldGradMp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b3"/>
+      <stop offset="45%" stop-color="#ecc054"/>
+      <stop offset="100%" stop-color="#9e6d20"/>
+    </linearGradient>
+    <linearGradient id="bannerTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5ff5e1"/>
+      <stop offset="100%" stop-color="#197870"/>
+    </linearGradient>
+    <linearGradient id="bannerAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd978"/>
+      <stop offset="100%" stop-color="#b56d1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Medallion -->
+  <circle cx="80" cy="80" r="72" fill="url(#bgGlowMp)" stroke="url(#goldGradMp)" stroke-width="3.5"/>
+  <circle cx="80" cy="80" r="62" fill="none" stroke="#c89a3c" stroke-width="1.2" stroke-opacity="0.55" stroke-dasharray="6 4"/>
+
+  <!-- Crossed Expedition Banners / Staffs -->
+  <line x1="42" y1="126" x2="112" y2="34" stroke="url(#goldGradMp)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="118" y1="126" x2="48" y2="34" stroke="url(#goldGradMp)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left Pennant -->
+  <polygon points="52,40 82,48 64,66" fill="url(#bannerTeal)" stroke="#e6fffb" stroke-width="1.2"/>
+  <!-- Right Pennant -->
+  <polygon points="108,40 78,48 96,66" fill="url(#bannerAmber)" stroke="#fff4d1" stroke-width="1.2"/>
+
+  <!-- Shared Treasure Crown / Relic Chest -->
+  <path d="M52,92 L108,92 L104,120 L56,120 Z" fill="#141b28" stroke="url(#goldGradMp)" stroke-width="2.5"/>
+  <path d="M52,92 C52,78 65,72 80,72 C95,72 108,78 108,92 Z" fill="#1e2a3d" stroke="url(#goldGradMp)" stroke-width="2.5"/>
+  <rect x="74" y="86" width="12" height="14" rx="2" fill="url(#goldGradMp)"/>
+  <circle cx="80" cy="92" r="2.5" fill="#45f0d6"/>
+
+  <!-- Side Adventurer Badges -->
+  <circle cx="42" cy="84" r="11" fill="#0d1420" stroke="url(#goldGradMp)" stroke-width="2"/>
+  <circle cx="42" cy="81" r="3.5" fill="#5ff5e1"/>
+  <circle cx="118" cy="84" r="11" fill="#0d1420" stroke="url(#goldGradMp)" stroke-width="2"/>
+  <circle cx="118" cy="81" r="3.5" fill="#ffd978"/>
+</svg>

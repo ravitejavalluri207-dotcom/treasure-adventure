@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://bg3hgpg0wcvls"]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dmexn1bcg78tj" path="res://scripts/ui/main_menu.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu_background.tscn" id="3_bg_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mode_select_screen.tscn" id="4_mode_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="5_settings_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_select_screen.tscn" id="6_level_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/multiplayer_lobby_screen.tscn" id="7_lobby_scene"]
+[ext_resource type="PackedScene" path="res://scenes/levels/placeholder_stage.tscn" id="8_stage_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stage_select_screen.tscn" id="9_stage_select_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_select_screen.tscn" id="10_char_select_scene"]
+
+[sub_resource type="Gradient" id="Gradient_scrim"]
+offsets = PackedFloat32Array(0, 0.38, 0.72, 1)
+colors = PackedColorArray(0.02, 0.035, 0.086, 0.78, 0.024, 0.043, 0.102, 0.48, 0.024, 0.043, 0.098, 0.12, 0.02, 0.035, 0.086, 0.28)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scrim"]
+gradient = SubResource("Gradient_scrim")
+width = 256
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="SystemFont" id="SystemFont_title_hero"]
+font_names = PackedStringArray("Palatino Linotype", "Book Antiqua", "Garamond", "Georgia", "Serif")
+font_weight = 700
+
+[node name="MainMenu" type="Control" unique_id=1714370824]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="BackgroundViewportContainer" type="SubViewportContainer" parent="." unique_id=548814428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="BackgroundViewport" type="SubViewport" parent="BackgroundViewportContainer" unique_id=624180377]
+unique_name_in_owner = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="MainMenuBackground" parent="BackgroundViewportContainer/BackgroundViewport" unique_id=1681674739 instance=ExtResource("3_bg_scene")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1242433, -5.4973826, 2.5015063)
+
+[node name="AtmosphereScrim" type="TextureRect" parent="." unique_id=1029846043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_scrim")
+expand_mode = 1
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=432400206]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 24
+
+[node name="MenuLayout" type="VBoxContainer" parent="SafeMargin" unique_id=106902431]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="HeaderBox" type="VBoxContainer" parent="SafeMargin/MenuLayout" unique_id=1624181794]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TitleCrest" type="TextureRect" parent="SafeMargin/MenuLayout/HeaderBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/MenuLayout/HeaderBox" unique_id=1928257683]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_colors/font_shadow_color = Color(0.015, 0.025, 0.06, 0.92)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.03, 0.96)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_title_hero")
+theme_override_font_sizes/font_size = 56
+text = "TREASURE ADVENTURE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="OrnamentDivider" type="HBoxContainer" parent="SafeMargin/MenuLayout/HeaderBox" unique_id=665932627]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LeftRule" type="ColorRect" parent="SafeMargin/MenuLayout/HeaderBox/OrnamentDivider" unique_id=1367381046]
+custom_minimum_size = Vector2(118, 2)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.835, 0.675, 0.34, 0.85)
+
+[node name="CenterGem" type="Label" parent="SafeMargin/MenuLayout/HeaderBox/OrnamentDivider" unique_id=334985281]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.88, 0.8, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "◆"
+horizontal_alignment = 1
+
+[node name="RightRule" type="ColorRect" parent="SafeMargin/MenuLayout/HeaderBox/OrnamentDivider" unique_id=1013346627]
+custom_minimum_size = Vector2(118, 2)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.835, 0.675, 0.34, 0.85)
+
+[node name="SubtitleLabel" type="Label" parent="SafeMargin/MenuLayout/HeaderBox" unique_id=147914971]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.843, 0.757, 0.94)
+theme_override_colors/font_shadow_color = Color(0.01, 0.02, 0.05, 0.85)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "CHRONICLES OF THE SUNKEN REALM"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentStage" type="CenterContainer" parent="SafeMargin/MenuLayout" unique_id=895425067]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MainButtonsPanel" type="PanelContainer" parent="SafeMargin/MenuLayout/ContentStage" unique_id=715753232]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(372, 0)
+layout_mode = 2
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="SafeMargin/MenuLayout/ContentStage/MainButtonsPanel" unique_id=290516322]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="MenuSectionTag" type="Label" parent="SafeMargin/MenuLayout/ContentStage/MainButtonsPanel/ButtonsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.62, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "EXPEDITION COMMAND"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="SafeMargin/MenuLayout/ContentStage/MainButtonsPanel/ButtonsVBox" unique_id=162380734]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(308, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 23
+text = "PLAY"
+
+[node name="CharactersButton" type="Button" parent="SafeMargin/MenuLayout/ContentStage/MainButtonsPanel/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(284, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "CHARACTERS"
+
+[node name="SettingsButton" type="Button" parent="SafeMargin/MenuLayout/ContentStage/MainButtonsPanel/ButtonsVBox" unique_id=1705609116]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(284, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+text = "SETTINGS"
+
+[node name="ExitButton" type="Button" parent="SafeMargin/MenuLayout/ContentStage/MainButtonsPanel/ButtonsVBox" unique_id=749756766]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(284, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+text = "EXIT"
+
+[node name="ModeSelectScreen" parent="SafeMargin/MenuLayout/ContentStage" unique_id=2086816942 instance=ExtResource("4_mode_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="LevelSelectScreen" parent="SafeMargin/MenuLayout/ContentStage" unique_id=1550162562 instance=ExtResource("6_level_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="StageSelectScreen" parent="SafeMargin/MenuLayout/ContentStage" instance=ExtResource("9_stage_select_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CharacterSelectScreen" parent="SafeMargin/MenuLayout/ContentStage" instance=ExtResource("10_char_select_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="MultiplayerLobbyScreen" parent="SafeMargin/MenuLayout/ContentStage" unique_id=755837412 instance=ExtResource("7_lobby_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PlaceholderStage" parent="SafeMargin/MenuLayout/ContentStage" unique_id=167176118 instance=ExtResource("8_stage_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SettingsPanel" parent="SafeMargin/MenuLayout/ContentStage" unique_id=806409396 instance=ExtResource("5_settings_scene")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FooterLabel" type="Label" parent="SafeMargin/MenuLayout" unique_id=1441089412]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.74, 0.66, 0.86)
+theme_override_font_sizes/font_size = 13
+text = "Mouse  •  Arrow Keys / WASD  •  Enter to Confirm  •  Esc to Back"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=338117529]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.016, 0.024, 0.055, 1)

@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/puzzle_switch.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.29, 0.32, 0.35, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orb_idle"]
+albedo_color = Color(1, 0.56, 0.22, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.16, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = SubResource("StandardMaterial3D_stone")
+size = Vector3(0.85, 0.95, 0.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_base"]
+size = Vector3(0.85, 0.95, 0.85)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rod"]
+material = SubResource("StandardMaterial3D_stone")
+top_radius = 0.06
+bottom_radius = 0.08
+height = 0.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_orb"]
+material = SubResource("StandardMaterial3D_orb_idle")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.2
+
+[node name="PuzzleSwitch" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="PedestalBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PedestalBody"]
+mesh = SubResource("BoxMesh_base")
+
+[node name="Collision" type="CollisionShape3D" parent="PedestalBody"]
+shape = SubResource("BoxShape3D_base")
+
+[node name="LeverPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0.92, 0)
+
+[node name="Rod" type="MeshInstance3D" parent="LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("CylinderMesh_rod")
+
+[node name="SwitchOrb" type="MeshInstance3D" parent="LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+mesh = SubResource("SphereMesh_orb")
+
+[node name="StatusLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 1.4
+omni_range = 5.0
+
+[node name="InteractZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_interact")

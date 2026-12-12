@@ -1,0 +1,294 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/treasure_room.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gameplay_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gold_coin.tscn" id="4_coin"]
+[ext_resource type="PackedScene" path="res://scenes/objects/treasure_chest.tscn" id="5_chest"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="6_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puzzle_switch.tscn" id="7_switch"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puzzle_gate.tscn" id="8_gate"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/forest_sentinel.tscn" id="9_sentinel"]
+[ext_resource type="PackedScene" path="res://scenes/objects/main_treasure_pedestal.tscn" id="10_pedestal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/floor_trap.tscn" id="11_floor_trap"]
+[ext_resource type="PackedScene" path="res://scenes/objects/moving_trap.tscn" id="12_moving_trap"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vault"]
+sky_top_color = Color(0.06, 0.08, 0.14, 1)
+sky_horizon_color = Color(0.28, 0.25, 0.17, 1)
+ground_bottom_color = Color(0.05, 0.05, 0.06, 1)
+ground_horizon_color = Color(0.2, 0.18, 0.13, 1)
+
+[sub_resource type="Sky" id="Sky_vault"]
+sky_material = SubResource("ProceduralSkyMaterial_vault")
+
+[sub_resource type="Environment" id="Environment_vault"]
+background_mode = 2
+sky = SubResource("Sky_vault")
+ambient_light_source = 3
+ambient_light_color = Color(0.36, 0.32, 0.24, 1)
+ambient_light_energy = 0.85
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.22, 0.2, 0.15, 1)
+fog_density = 0.014
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vault_floor"]
+albedo_color = Color(0.2, 0.19, 0.18, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vault_wall"]
+albedo_color = Color(0.26, 0.24, 0.22, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold_runner"]
+albedo_color = Color(0.42, 0.34, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_vault_floor")
+size = Vector2(70, 70)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(70, 2, 70)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(36, 10, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(2, 10, 56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_seg"]
+material = SubResource("StandardMaterial3D_vault_wall")
+size = Vector3(16, 4.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_seg"]
+size = Vector3(16, 5.0, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_runner"]
+material = SubResource("StandardMaterial3D_gold_runner")
+size = Vector3(3.6, 0.08, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dais"]
+size = Vector3(6.4, 0.08, 6.4)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vault_motes"]
+emission_shape = 3
+emission_box_extents = Vector3(12, 4.0, 20)
+direction = Vector3(0, 1, 0)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+gravity = Vector3(0, 0.05, 0)
+scale_min = 0.6
+scale_max = 1.4
+color = Color(1, 0.9, 0.45, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vault_mote"]
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.48, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_vault_mote"]
+material = SubResource("StandardMaterial3D_vault_mote")
+radius = 0.045
+height = 0.09
+radial_segments = 6
+rings = 4
+
+[node name="TreasureRoom" type="Node3D"]
+script = ExtResource("1_script")
+level_id = "level_1"
+stage_id = "level_1_stage_4"
+stage_title = "TREASURE ROOM"
+objective_text = "Unseal both Vault Switches, defeat the Treasure Guardian, and claim the Emerald Compass!"
+next_stage_id = ""
+music_track = "temple"
+next_level_id = "level_2"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vault")
+
+[node name="VaultSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.798636, -0.352671, 0.487664, 0, 0.810042, 0.586372, -0.601815, -0.468298, 0.646928, 12, 20, 10)
+light_color = Color(1, 0.86, 0.56, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="VaultRadiance" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0, -14)
+light_color = Color(1, 0.84, 0.42, 1)
+light_energy = 2.0
+omni_range = 20.0
+
+[node name="AntechamberLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8)
+light_color = Color(1, 0.78, 0.36, 1)
+light_energy = 1.6
+omni_range = 18.0
+
+[node name="VaultGoldDust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -4)
+amount = 64
+lifetime = 4.5
+preprocess = 2.0
+process_material = SubResource("ParticleProcessMaterial_vault_motes")
+draw_pass_1 = SubResource("SphereMesh_vault_mote")
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="VaultFloor" type="StaticBody3D" parent="Terrain"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/VaultFloor"]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/VaultFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="Terrain"]
+
+[node name="North" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -24)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="South" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 22)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="West" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, -1)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="East" type="CollisionShape3D" parent="Terrain/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4, -1)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="VaultWallLeft" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 2.2, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/VaultWallLeft"]
+mesh = SubResource("BoxMesh_wall_seg")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/VaultWallLeft"]
+shape = SubResource("BoxShape3D_wall_seg")
+
+[node name="VaultWallRight" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 2.2, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/VaultWallRight"]
+mesh = SubResource("BoxMesh_wall_seg")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/VaultWallRight"]
+shape = SubResource("BoxShape3D_wall_seg")
+
+[node name="TreasureDais" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -16.5)
+
+[node name="Mesh" type="CSGBox3D" parent="Terrain/TreasureDais"]
+size = Vector3(6.4, 0.08, 6.4)
+material = SubResource("StandardMaterial3D_gold_runner")
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/TreasureDais"]
+shape = SubResource("BoxShape3D_dais")
+
+[node name="VaultRunners" type="Node3D" parent="."]
+
+[node name="Runner1" type="MeshInstance3D" parent="VaultRunners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 15.0)
+mesh = SubResource("BoxMesh_runner")
+
+[node name="Runner2" type="MeshInstance3D" parent="VaultRunners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 10.0)
+mesh = SubResource("BoxMesh_runner")
+
+[node name="Runner3" type="MeshInstance3D" parent="VaultRunners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 5.0)
+mesh = SubResource("BoxMesh_runner")
+
+[node name="Runner4" type="MeshInstance3D" parent="VaultRunners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.0)
+mesh = SubResource("BoxMesh_runner")
+
+[node name="Runner5" type="MeshInstance3D" parent="VaultRunners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -9.0)
+mesh = SubResource("BoxMesh_runner")
+
+[node name="VaultColumns" type="Node3D" parent="."]
+
+[node name="GameplayObjects" type="Node3D" parent="."]
+
+[node name="Coin1" parent="GameplayObjects" instance=ExtResource("4_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.5)
+
+[node name="Coin2" parent="GameplayObjects" instance=ExtResource("4_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -11.0)
+
+[node name="Coin3" parent="GameplayObjects" instance=ExtResource("4_coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -11.0)
+
+[node name="HoardChestLeft" parent="GameplayObjects" instance=ExtResource("5_chest")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -5.8, 0, -13.5)
+chest_name = "Royal Gold Chest"
+coin_reward = 15
+heal_amount = 25
+
+[node name="HoardChestRight" parent="GameplayObjects" instance=ExtResource("5_chest")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 5.8, 0, -13.5)
+chest_name = "Emerald Chest"
+coin_reward = 15
+heal_amount = 25
+
+[node name="CheckpointVault" parent="GameplayObjects" instance=ExtResource("6_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 10.5)
+checkpoint_name = "Vault Antechamber"
+
+[node name="VaultSwitchLeft" parent="GameplayObjects" instance=ExtResource("7_switch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 1.5)
+switch_name = "Left Vault Seal"
+
+[node name="VaultSwitchRight" parent="GameplayObjects" instance=ExtResource("7_switch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 1.5)
+switch_name = "Right Vault Seal"
+
+[node name="VaultGate" parent="GameplayObjects" instance=ExtResource("8_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+gate_name = "Final Treasure Vault Gate"
+linked_switches = Array[NodePath]([NodePath("../VaultSwitchLeft"), NodePath("../VaultSwitchRight")])
+
+[node name="VaultSentinel" parent="GameplayObjects" instance=ExtResource("9_sentinel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.1, -11.5)
+guardian_name = "Emerald Vault Guardian"
+max_health = 180
+visual_scale = 1.55
+is_boss = true
+patrol_offset = Vector3(5, 0, 0)
+chase_speed = 4.3
+attack_damage = 30
+
+[node name="VaultFloorTrapLeft" parent="GameplayObjects" instance=ExtResource("11_floor_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 4.5)
+cycle_interval = 2.4
+
+[node name="VaultFloorTrapRight" parent="GameplayObjects" instance=ExtResource("11_floor_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 4.5)
+cycle_interval = 2.4
+phase_offset = 1.2
+
+[node name="VaultBladeSweep" parent="GameplayObjects" instance=ExtResource("12_moving_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -7.5)
+move_offset = Vector3(9, 0, 0)
+cycle_speed = 2.0
+
+[node name="MainTreasurePedestal" parent="GameplayObjects" instance=ExtResource("10_pedestal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -16.5)
+treasure_name = "Emerald Compass"
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 17)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 17)
+
+[node name="GameplayHUD" parent="." instance=ExtResource("3_hud")]

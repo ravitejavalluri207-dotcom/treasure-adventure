@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelCatalog" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_catalog.gd" id="1_catalog_script"]
+[ext_resource type="Script" path="res://scripts/managers/level_data.gd" id="2_level_script"]
+[ext_resource type="Resource" path="res://resources/levels/level_01.tres" id="3_l1"]
+[ext_resource type="Resource" path="res://resources/levels/level_02.tres" id="4_l2"]
+[ext_resource type="Resource" path="res://resources/levels/level_03.tres" id="5_l3"]
+[ext_resource type="Resource" path="res://resources/levels/level_04.tres" id="6_l4"]
+[ext_resource type="Resource" path="res://resources/levels/level_05.tres" id="7_l5"]
+
+[resource]
+script = ExtResource("1_catalog_script")
+levels = Array[ExtResource("2_level_script")]([ExtResource("3_l1"), ExtResource("4_l2"), ExtResource("5_l3"), ExtResource("6_l4"), ExtResource("7_l5")])

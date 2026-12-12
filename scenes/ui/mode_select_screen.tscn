@@ -1,0 +1,190 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://resources/fantasy_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/mode_select_screen.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_single_player.svg" id="3_sp_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_multiplayer.svg" id="4_mp_icon"]
+
+[node name="ModeSelectScreen" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 4
+script = ExtResource("2_script")
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HeaderBox" type="VBoxContainer" parent="RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="RootVBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.851, 0.514, 1)
+theme_override_font_sizes/font_size = 28
+text = "CHOOSE EXPEDITION"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubHeaderLabel" type="Label" parent="RootVBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.825, 0.74, 0.94)
+theme_override_font_sizes/font_size = 15
+text = "Select how you will venture into the sunken realm"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeaderRule" type="ColorRect" parent="RootVBox/HeaderBox"]
+custom_minimum_size = Vector2(180, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.78, 0.62, 0.3, 0.7)
+
+[node name="CardsGrid" type="GridContainer" parent="RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="SinglePlayerCard" type="PanelContainer" parent="RootVBox/CardsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 278)
+layout_mode = 2
+
+[node name="SinglePlayerButton" type="Button" parent="RootVBox/CardsGrid/SinglePlayerCard"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="CardVBox" type="VBoxContainer" parent="RootVBox/CardsGrid/SinglePlayerCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="RootVBox/CardsGrid/SinglePlayerCard/CardVBox"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_sp_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="RootVBox/CardsGrid/SinglePlayerCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+theme_override_font_sizes/font_size = 23
+text = "SINGLE PLAYER"
+horizontal_alignment = 1
+
+[node name="Tag" type="Label" parent="RootVBox/CardsGrid/SinglePlayerCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.93, 0.83, 1)
+theme_override_font_sizes/font_size = 12
+text = "SOLO EXPEDITION"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="RootVBox/CardsGrid/SinglePlayerCard/CardVBox"]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.85, 0.88, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "Explore ancient ruins, solve forgotten puzzles, and claim lost relics."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionHint" type="Label" parent="RootVBox/CardsGrid/SinglePlayerCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.36, 1)
+theme_override_font_sizes/font_size = 13
+text = "CHOOSE LEVEL →"
+horizontal_alignment = 1
+
+[node name="MultiplayerCard" type="PanelContainer" parent="RootVBox/CardsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 278)
+layout_mode = 2
+
+[node name="MultiplayerButton" type="Button" parent="RootVBox/CardsGrid/MultiplayerCard"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="CardVBox" type="VBoxContainer" parent="RootVBox/CardsGrid/MultiplayerCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="RootVBox/CardsGrid/MultiplayerCard/CardVBox"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_mp_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="RootVBox/CardsGrid/MultiplayerCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+theme_override_font_sizes/font_size = 23
+text = "MULTIPLAYER"
+horizontal_alignment = 1
+
+[node name="Tag" type="Label" parent="RootVBox/CardsGrid/MultiplayerCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.93, 0.83, 1)
+theme_override_font_sizes/font_size = 12
+text = "CO-OP EXPEDITION"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="RootVBox/CardsGrid/MultiplayerCard/CardVBox"]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.85, 0.88, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "Join fellow explorers in shared treasure hunts across the realm."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionHint" type="Label" parent="RootVBox/CardsGrid/MultiplayerCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.36, 1)
+theme_override_font_sizes/font_size = 13
+text = "OPEN LOBBY →"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="RootVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(196, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "BACK"

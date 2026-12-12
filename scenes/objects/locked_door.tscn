@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/locked_door.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone_frame"]
+albedo_color = Color(0.27, 0.3, 0.33, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door_wood"]
+albedo_color = Color(0.28, 0.18, 0.11, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lock_amber"]
+albedo_color = Color(1, 0.42, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.18, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+material = SubResource("StandardMaterial3D_stone_frame")
+size = Vector3(0.9, 4.2, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(0.9, 4.2, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+material = SubResource("StandardMaterial3D_stone_frame")
+size = Vector3(5.0, 0.75, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(5.0, 0.75, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leaf"]
+material = SubResource("StandardMaterial3D_door_wood")
+size = Vector3(3.2, 3.6, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_leaf"]
+size = Vector3(3.2, 3.6, 0.45)
+
+[sub_resource type="SphereMesh" id="SphereMesh_emblem"]
+material = SubResource("StandardMaterial3D_lock_amber")
+radius = 0.26
+height = 0.52
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[node name="LockedDoor" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="LeftPillar" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 2.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftPillar"]
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="LeftPillar"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="RightPillar" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 2.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightPillar"]
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="Collision" type="CollisionShape3D" parent="RightPillar"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="Lintel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lintel"]
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="Collision" type="CollisionShape3D" parent="Lintel"]
+shape = SubResource("BoxShape3D_lintel")
+
+[node name="DoorLeaf" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="DoorLeaf"]
+mesh = SubResource("BoxMesh_leaf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeaf"]
+shape = SubResource("BoxShape3D_leaf")
+
+[node name="LockEmblem" type="MeshInstance3D" parent="DoorLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.25)
+mesh = SubResource("SphereMesh_emblem")
+
+[node name="InteractZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("SphereShape3D_interact")

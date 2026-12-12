@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/character_rig_controller.gd" id="1_rig"]
+
+[node name="FemaleAdventurerRig" type="Node3D"]
+script = ExtResource("1_rig")
+build_procedural_rig = true
+is_female_character = true

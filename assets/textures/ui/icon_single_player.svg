@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#1d3b4a" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#0f1826" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#0a0f18" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b3"/>
+      <stop offset="45%" stop-color="#ecc054"/>
+      <stop offset="100%" stop-color="#9e6d20"/>
+    </linearGradient>
+    <linearGradient id="crystalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a8fff3"/>
+      <stop offset="50%" stop-color="#3de3cf"/>
+      <stop offset="100%" stop-color="#14857c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Medallion -->
+  <circle cx="80" cy="80" r="72" fill="url(#bgGlow)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+  <circle cx="80" cy="80" r="62" fill="none" stroke="#c89a3c" stroke-width="1.2" stroke-opacity="0.55" stroke-dasharray="6 4"/>
+
+  <!-- Compass Cardinal Ticks -->
+  <polygon points="80,10 85,22 75,22" fill="url(#goldGrad)"/>
+  <polygon points="80,150 85,138 75,138" fill="url(#goldGrad)"/>
+  <polygon points="10,80 22,75 22,85" fill="url(#goldGrad)"/>
+  <polygon points="150,80 138,75 138,85" fill="url(#goldGrad)"/>
+
+  <!-- Distant Mountain Silhouette -->
+  <polygon points="30,114 58,68 82,114" fill="#182a3b"/>
+  <polygon points="66,114 98,58 130,114" fill="#1e3547"/>
+
+  <!-- Floating Arcane Relic Crystal -->
+  <polygon points="80,34 98,64 80,96 62,64" fill="url(#crystalGrad)" stroke="#d9fff9" stroke-width="1.5"/>
+  <polygon points="80,34 98,64 80,64" fill="#d9fff9" fill-opacity="0.32"/>
+  <polygon points="80,96 62,64 80,64" fill="#0d524e" fill-opacity="0.35"/>
+
+  <!-- Lone Explorer Silhouette / Cloak -->
+  <path d="M56,124 C58,104 68,94 80,94 C92,94 102,104 104,124 Z" fill="#0b1018" stroke="url(#goldGrad)" stroke-width="2"/>
+  <circle cx="80" cy="85" r="9.5" fill="#0b1018" stroke="url(#goldGrad)" stroke-width="2"/>
+
+  <!-- Golden Pedestal Base -->
+  <rect x="44" y="122" width="72" height="7" rx="3" fill="url(#goldGrad)"/>
+</svg>

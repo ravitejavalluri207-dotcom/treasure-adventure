@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/character_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/characters/character_male_placeholder.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = "kaelen"
+display_name = "Kaelen Vanguard"
+title = "MALE ADVENTURER  •  RELIC SEEKER"
+description = "A seasoned ruins explorer clad in a dark high-collared greatcoat, ivory vest, forged steel pauldron, and burnished gold-ochre shoulder cloak."
+abilities = Array[String](["Wayfinder Dash — Agile sprint and responsive vaulting", "Rune Interaction — Activates ancient switches and locks", "Vanguard Resilience — 100 HP endurance in ruin perils"])
+accent_color = Color(0.28, 0.88, 0.8, 1)
+unlocked_by_default = true
+unlock_level_id = ""
+unlock_hint = "Unlocked from the beginning"
+model_scene = ExtResource("2_model")
+is_placeholder_model = true
+placeholder_note = "Temporary articulated placeholder rig — ready to swap for a rigged .glb male adventurer model."

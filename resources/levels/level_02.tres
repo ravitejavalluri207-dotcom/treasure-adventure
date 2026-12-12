@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_data.gd" id="1_level_script"]
+[ext_resource type="Script" path="res://scripts/managers/stage_data.gd" id="2_stage_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_level_kingdom.svg" id="3_icon"]
+
+[sub_resource type="Resource" id="StageData_1"]
+script = ExtResource("2_stage_script")
+stage_id = "level_2_stage_1"
+stage_number = 1
+stage_name = "Forgotten Village"
+description = "Explore silent stone cottages, uncover 3 Royal Crest Emblems, and avoid courtyard traps."
+artwork_id = "level_2_stage_1"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_2_stage_1_forgotten_village.tscn"
+
+[sub_resource type="Resource" id="StageData_2"]
+script = ExtResource("2_stage_script")
+stage_id = "level_2_stage_2"
+stage_number = 2
+stage_name = "Underground Passage"
+description = "Collect 4 Catacomb Shards across ledges and align the Prism Light Beam."
+artwork_id = "level_2_stage_2"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_2_stage_2_underground_passage.tscn"
+
+[sub_resource type="Resource" id="StageData_3"]
+script = ExtResource("2_stage_script")
+stage_id = "level_2_stage_3"
+stage_number = 3
+stage_name = "Lost Fortress"
+description = "Open fortress mechanisms, solve the Royal Sequence, evade blades, and defeat the Fortress Warden."
+artwork_id = "level_2_stage_3"
+is_treasure_stage = false
+scene_path = "res://scenes/levels/level_2_stage_3_lost_fortress.tscn"
+
+[sub_resource type="Resource" id="StageData_4"]
+script = ExtResource("2_stage_script")
+stage_id = "level_2_stage_4"
+stage_number = 4
+stage_name = "Royal Treasure Room"
+description = "Break both Royal Vault Seals, defeat the Sovereign Guard Captain, and claim the Royal Crown."
+artwork_id = "level_2_stage_4"
+is_treasure_stage = true
+scene_path = "res://scenes/levels/level_2_stage_4_royal_treasure_room.tscn"
+
+[resource]
+script = ExtResource("1_level_script")
+level_id = "level_2"
+level_number = 2
+level_name = "The Lost Kingdom"
+subtitle = "LEVEL 2"
+description = "Ivy-wrapped towers, sunken tunnels, and sovereign vaults hiding the Royal Crown."
+treasure_name = "Royal Crown"
+accent_color = Color(0.95, 0.78, 0.36, 1)
+card_tint = Color(0.085, 0.115, 0.235, 1)
+icon = ExtResource("3_icon")
+stages = Array[ExtResource("2_stage_script")]([SubResource("StageData_1"), SubResource("StageData_2"), SubResource("StageData_3"), SubResource("StageData_4")])
